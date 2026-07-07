@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Masterclass — Don't just use AI. Understand it.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EC;--cream-2:#F4ECDC;--white:#FFFFFF;--ink:#171310;--ink-soft:#4A433B;--line:#000000;
+  --orange:#FF6A2B;--lime:#9FD400;--amber:#FFB200;--emerald:#12A150;--violet:#6D4AFF;--sky:#1E9BF0;--rose:#FF4F87;
+  --sh:5px 5px 0 var(--line);--sh-sm:3px 3px 0 var(--line);--sh-lg:8px 8px 0 var(--line);--radius:7px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;opacity:0.025;pointer-events:none;z-index:9999;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mono{font-family:'Space Mono',monospace}svg{display:block}a{color:inherit;text-decoration:none}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 9px;border:2.5px solid var(--line);border-radius:5px;background:var(--white);color:var(--ink);white-space:nowrap}
+.badge.solid{color:#fff}
+.card{background:var(--white);border:2.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--sh)}
+
+.nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:2.5px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.bmark{width:38px;height:38px;border:2.5px solid var(--line);border-radius:7px;background:var(--amber);box-shadow:var(--sh-sm);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:900;font-size:21px;color:var(--ink)}
+.bname{font-family:'Fraunces',serif;font-weight:900;font-size:20px;letter-spacing:-0.01em;line-height:1}
+.bname span{font-style:italic;font-weight:600}
+.navlinks{display:flex;gap:20px;margin-left:auto;align-items:center}
+.navlinks a{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px}
+.navlinks a:hover{color:var(--violet)}
+.btn{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;padding:9px 16px;border:2.5px solid var(--line);border-radius:6px;background:var(--violet);color:#fff;box-shadow:var(--sh-sm);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:var(--sh)}
+.btn.amber{background:var(--amber);color:var(--ink)}.btn.ghost{background:#fff;color:var(--ink)}
+.btn.lg{font-size:16px;padding:13px 22px;box-shadow:var(--sh)}.btn.lg:hover{box-shadow:var(--sh-lg)}
+@media(max-width:680px){.navlinks a:not(.btn){display:none}}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:54px 0;border-bottom:2.5px solid var(--line);scroll-margin-top:84px}
+.kicker{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-soft);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker .ln{height:2.5px;background:var(--line);width:48px}
+.h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(28px,4.2vw,44px);line-height:1.06;letter-spacing:-0.02em;margin-bottom:14px}
+.h2 em{font-style:italic;font-weight:500}
+.p{font-size:16px;color:var(--ink-soft);line-height:1.65;max-width:660px}.p b{color:var(--ink);font-weight:700}
+
+/* hero */
+.hero{padding:64px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--ink-soft);padding:6px 12px;border:2px solid var(--line);border-radius:20px;background:var(--cream-2);margin-bottom:22px}
+.h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(40px,7vw,76px);line-height:0.97;letter-spacing:-0.025em;margin-bottom:22px}
+.h1 em{font-style:italic;font-weight:500}
+.h1 .u{position:relative;white-space:nowrap}
+.h1 .u::after{content:'';position:absolute;left:0;right:0;bottom:0.06em;height:0.14em;background:var(--amber);z-index:-1;border:2px solid var(--line);border-radius:3px}
+.hero .p{font-size:clamp(16px,2vw,19.5px);margin-bottom:28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.microtrust{font-family:'Space Mono',monospace;font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.hero-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:34px}
+.stat{padding:16px 10px;text-align:center}
+.stat b{display:block;font-family:'Fraunces',serif;font-weight:900;font-size:clamp(24px,3.6vw,32px);line-height:1}
+.stat span{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);margin-top:6px;display:block}
+
+/* contrast */
+.contrast{display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px}
+@media(min-width:780px){.contrast{grid-template-columns:1fr 1fr}}
+.col{padding:26px;position:relative;overflow:hidden}
+.col .label{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:5px 11px;border:2.5px solid var(--line);border-radius:20px;color:#fff;display:inline-block;margin-bottom:16px}
+.col h3{font-family:'Fraunces',serif;font-weight:800;font-size:22px;letter-spacing:-0.01em;margin-bottom:16px;line-height:1.15}
+.crow{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1.5px dashed #cdbfa3}
+.crow:last-child{border-bottom:none}
+.crow .ic{width:26px;height:26px;border:2.5px solid var(--line);border-radius:6px;display:grid;place-items:center;flex-shrink:0;box-shadow:2px 2px 0 var(--line)}
+.crow span{font-size:14px;line-height:1.45;color:var(--ink)}
+.col.them{background:var(--cream-2)}
+.col.you{background:#ECFDF3}
+
+/* depth trio */
+.trio{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+@media(min-width:760px){.trio{grid-template-columns:repeat(3,1fr)}}
+.tcard{padding:22px}
+.tcard .ic{width:48px;height:48px;border:2.5px solid var(--line);border-radius:8px;display:grid;place-items:center;color:#fff;box-shadow:var(--sh-sm);margin-bottom:13px}
+.tcard h3{font-family:'Fraunces',serif;font-weight:800;font-size:19px;letter-spacing:-0.01em;margin-bottom:6px;line-height:1.15}
+.tcard p{font-size:13.5px;color:var(--ink-soft);line-height:1.55}
+
+/* paths */
+.paths{display:grid;grid-template-columns:1fr;gap:14px}
+.prow{padding:18px 20px;display:flex;gap:15px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden;transition:transform .14s ease,box-shadow .14s ease}
+.prow:hover{transform:translate(-2px,-2px);box-shadow:var(--sh-lg)}
+.pstripe{position:absolute;left:0;top:0;bottom:0;width:9px;border-right:2.5px solid var(--line)}
+.pic{width:48px;height:48px;border:2.5px solid var(--line);border-radius:7px;display:grid;place-items:center;color:#fff;box-shadow:var(--sh-sm);flex-shrink:0;margin-left:7px}
+.pmain{flex:1;min-width:220px}
+.pmain h3{font-family:'Fraunces',serif;font-weight:800;font-size:20px;letter-spacing:-0.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pmain p{font-size:13.5px;color:var(--ink-soft);margin-top:3px;line-height:1.45}
+.pmeta{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);white-space:nowrap}
+
+.og{display:grid;grid-template-columns:1fr;gap:13px}
+@media(min-width:720px){.og{grid-template-columns:1fr 1fr}}
+.oc{padding:15px 18px;display:flex;gap:13px;align-items:flex-start}
+.oc .ck{width:32px;height:32px;border:2.5px solid var(--line);border-radius:7px;background:var(--emerald);display:grid;place-items:center;flex-shrink:0;box-shadow:var(--sh-sm)}
+.oc b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14.5px;display:block;margin-bottom:2px}
+.oc span{font-size:13px;color:var(--ink-soft);line-height:1.5}
+
+.steps{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding:20px}
+.step .n{font-family:'Fraunces',serif;font-weight:900;font-size:30px;width:54px;height:54px;border:2.5px solid var(--line);border-radius:8px;display:grid;place-items:center;box-shadow:var(--sh-sm);margin-bottom:13px}
+.step h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;margin-bottom:5px}
+.step p{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+
+/* enroll */
+.enroll-wrap{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:840px){.enroll-wrap{grid-template-columns:0.9fr 1.1fr}}
+.enroll-card{padding:28px;background:var(--violet);color:#fff;position:relative;overflow:hidden}
+.enroll-card h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(28px,4vw,40px);color:#fff;line-height:1.05;margin-bottom:14px;letter-spacing:-0.02em}
+.enroll-card h2 em{font-style:italic;color:var(--amber)}
+.enroll-card p{color:#F3EFFF;font-size:15px;line-height:1.6;margin-bottom:18px}
+.enroll-card .feat{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:14px}
+.enroll-card .feat .fic{width:30px;height:30px;border:2.5px solid #000;border-radius:6px;background:var(--amber);display:grid;place-items:center;flex-shrink:0;box-shadow:2px 2px 0 #000}
+.form{padding:26px}
+.form h3{font-family:'Fraunces',serif;font-weight:800;font-size:22px;margin-bottom:4px}
+.form .fsub{font-size:13.5px;color:var(--ink-soft);margin-bottom:20px}
+.field{margin-bottom:15px}
+.field label{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;display:block;margin-bottom:6px}
+.field input,.field select{width:100%;min-height:44px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;padding:11px 13px;border:2.5px solid var(--line);border-radius:6px;background:var(--cream);color:var(--ink);outline:none;transition:box-shadow .12s ease,transform .12s ease}
+.field input:focus,.field select:focus{box-shadow:3px 3px 0 var(--violet);transform:translate(-1px,-1px)}
+.field.err input,.field.err select{box-shadow:3px 3px 0 var(--rose)}
+/* AUDIT FIX: --rose (#FF4F87) as small text on white is only 3.12:1. Use a minimally-darkened rose (#D82E64 → 4.67:1) for error TEXT; the --rose token stays intact for fills/shadows. */
+.field .msg{font-family:'Space Mono',monospace;font-size:10.5px;color:#D82E64;margin-top:5px;display:none}
+.field.err .msg{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.submitted{display:none;padding:30px;text-align:center}
+.submitted .big{width:70px;height:70px;border:3px solid var(--line);border-radius:50%;background:var(--emerald);display:grid;place-items:center;margin:0 auto 16px;box-shadow:var(--sh)}
+.submitted h3{font-family:'Fraunces',serif;font-weight:900;font-size:26px;margin-bottom:8px}
+.submitted p{font-size:14.5px;color:var(--ink-soft);line-height:1.55;max-width:380px;margin:0 auto}
+.note{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);margin-top:14px;line-height:1.5}
+
+.faq{display:grid;grid-template-columns:1fr;gap:12px}
+.qa{padding:18px 20px;cursor:pointer}
+.qa .q{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qa .qchev{transition:transform .2s ease;flex-shrink:0}
+.qa.open .qchev{transform:rotate(45deg)}
+.qa .a{font-size:14px;color:var(--ink-soft);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .25s ease,margin-top .25s ease;margin-top:0}
+.qa.open .a{max-height:260px;margin-top:12px}
+
+.foot{padding:48px 0;text-align:center}
+.foot .fbig{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(30px,5vw,52px);letter-spacing:-0.025em;margin-bottom:10px;line-height:1.02}
+.foot .fbig em{font-style:italic;font-weight:500}
+.foot .fp{font-size:16px;color:var(--ink-soft);max-width:520px;margin:0 auto 24px;line-height:1.6}
+.footnote{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);margin-top:30px;letter-spacing:0.03em}
+
+/* ── AUDIT FIX: stats reflow — the 4-up grid can't fit "Prerequisites"/labels at ≤420px and forces horizontal overflow. Drop to 2 columns. ── */
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ── AUDIT FIX: visible keyboard focus. Design uses offset shadows for :hover/:focus mouse states; add a high-contrast outline for keyboard users only (:focus-visible), on cream, white, colored buttons and dark cards alike. ── */
+.btn:focus-visible,button:focus-visible,.qa:focus-visible,.navlinks a:focus-visible,[data-scroll]:focus-visible,.field input:focus-visible,.field select:focus-visible{
+  outline:3px solid var(--ink);
+  outline-offset:3px;
+}
+/* On the violet enroll card / dark buttons a black outline still shows, but pair with a light ring for guaranteed contrast on any background. */
+.btn:focus-visible,button:focus-visible{box-shadow:var(--sh),0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.field input:focus-visible,.field select:focus-visible{outline-offset:2px;box-shadow:3px 3px 0 var(--violet)}
+
+/* ── AUDIT FIX: honor reduced-motion. Disable transform/shadow transitions, chevron/answer animations, and smooth scroll for users who ask for less motion. ── */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0.001ms!important;animation-duration:0.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand"><div class="bmark">A</div><div class="bname">The AI <span>Masterclass</span></div></div>
+  <div class="navlinks">
+    <a data-scroll="difference">The difference</a>
+    <a data-scroll="paths">Paths</a>
+    <a data-scroll="faq">FAQ</a>
+    <a class="btn" data-scroll="enroll" id="navEnroll"></a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-bottom:2.5px solid var(--line)">
+    <span class="eyebrow" id="eb"></span>
+    <h1 class="h1">Most people will only ever <em>use</em> AI.<br>You&rsquo;re going to <span class="u">understand</span> it.</h1>
+    <p class="p">Anyone can type a prompt. Almost no one knows what&rsquo;s happening underneath &mdash; and that gap is about to decide everything. This is a different kind of AI education: you&rsquo;ll learn how modern AI <b>actually works</b>, learn to <b>program</b>, and <b>build real things</b> with your own hands. From absolute zero. At any age.</p>
+    <div class="hero-cta">
+      <a class="btn amber lg" data-scroll="enroll" id="heroEnroll"></a>
+      <a class="btn ghost lg" data-scroll="difference" id="heroSee"></a>
+    </div>
+    <div class="microtrust" id="microtrust"></div>
+    <div class="hero-pills">
+      <span class="badge solid" style="background:var(--amber);color:var(--ink)">All ages</span>
+      <span class="badge solid" style="background:var(--sky);color:var(--ink)">No experience needed</span>
+      <span class="badge solid" style="background:var(--violet)">5 paths</span>
+      <span class="badge solid" style="background:var(--rose);color:var(--ink)">10 real projects</span>
+    </div>
+    <div class="stats">
+      <div class="card stat"><b>5</b><span>Learning Paths</span></div>
+      <div class="card stat"><b>33</b><span>Modules</span></div>
+      <div class="card stat"><b>100+</b><span>Sessions</span></div>
+      <div class="card stat"><b>0</b><span>Prerequisites</span></div>
+    </div>
+  </section>
+
+  <!-- THE DIFFERENCE -->
+  <section id="difference">
+    <div class="kicker"><span class="ln"></span><span>A different kind of knowledge</span></div>
+    <h2 class="h2">This isn&rsquo;t another &ldquo;prompt tips&rdquo; course.<br>It&rsquo;s the <em>real thing.</em></h2>
+    <p class="p" style="margin-bottom:26px">Most AI courses leave you dependent &mdash; you can repeat what you were shown, but the moment the tool changes, you&rsquo;re lost. We build the opposite: a deep, durable grip on AI that no update can take away.</p>
+    <div class="contrast">
+      <div class="card col them">
+        <span class="label" style="background:var(--rose);color:var(--ink)">What most courses give you</span>
+        <h3>A shallow, fragile grip</h3>
+        <div id="themRows"></div>
+      </div>
+      <div class="card col you">
+        <span class="label" style="background:var(--emerald);color:var(--ink)">What you&rsquo;ll get here</span>
+        <h3>A deep, lasting grip</h3>
+        <div id="youRows"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPTH TRIO -->
+  <section>
+    <div class="kicker"><span class="ln"></span><span>Why it goes deeper</span></div>
+    <h2 class="h2">Built to make AI <em>click</em> &mdash; for good.</h2>
+    <div class="trio" id="trio" style="margin-top:8px"></div>
+  </section>
+
+  <!-- PATHS -->
+  <section id="paths">
+    <div class="kicker"><span class="ln"></span><span>The paths</span></div>
+    <h2 class="h2">One <em>Foundation.</em> Then your direction.</h2>
+    <p class="p" style="margin-bottom:24px">Everyone begins by understanding AI and learning to program &mdash; woven together so it&rsquo;s never dry. Then pick a track. Each ends in a real project you build yourself.</p>
+    <div class="paths" id="pathsSlot"></div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section id="build">
+    <div class="kicker"><span class="ln"></span><span>What you walk away with</span></div>
+    <h2 class="h2">Not just a certificate. <em>Real ability.</em></h2>
+    <p class="p" style="margin-bottom:24px">You finish with proof you can build &mdash; and the understanding to keep going as AI keeps changing.</p>
+    <div class="og" id="ocSlot"></div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="kicker"><span class="ln"></span><span>How it works</span></div>
+    <h2 class="h2">Simple to <em>start.</em></h2>
+    <div class="steps" id="stepsSlot" style="margin-top:8px"></div>
+  </section>
+
+  <!-- ENROLL -->
+  <section id="enroll">
+    <div class="kicker"><span class="ln"></span><span>Enroll</span></div>
+    <div class="enroll-wrap">
+      <div class="card enroll-card">
+        <h2>Claim your seat in the next <em>cohort.</em></h2>
+        <p>Cohorts are kept small and personal &mdash; which means seats are limited. Get yours before this batch fills.</p>
+        <div class="feat"><div class="fic" id="f1"></div><span>Start from absolute zero</span></div>
+        <div class="feat"><div class="fic" id="f2"></div><span>Build a real portfolio</span></div>
+        <div class="feat"><div class="fic" id="f3"></div><span>Earn your certificate</span></div>
+        <div class="feat"><div class="fic" id="f4"></div><span>Learn with people, not alone</span></div>
+      </div>
+      <div class="card">
+        <div class="form" id="formView">
+          <h3>Reserve your seat</h3>
+          <div class="fsub">Fill this in and we&rsquo;ll reach out with the next steps. Takes under a minute.</div>
+          <div class="field" id="fld-name"><label for="in-name">Full name</label><input type="text" id="in-name" placeholder="Your name" autocomplete="name"><div class="msg">Please enter your name.</div></div>
+          <div class="row2">
+            <div class="field" id="fld-email"><label for="in-email">Email</label><input type="email" id="in-email" placeholder="you@email.com" autocomplete="email"><div class="msg">Enter a valid email.</div></div>
+            <div class="field" id="fld-age"><label for="in-age">Age group</label><select id="in-age"><option value="">Select&hellip;</option><option>Under 18</option><option>18&ndash;24</option><option>25&ndash;34</option><option>35&ndash;49</option><option>50+</option></select><div class="msg">Pick one.</div></div>
+          </div>
+          <div class="field" id="fld-track"><label for="in-track">Which path pulls you most?</label><select id="in-track"><option value="">Select&hellip;</option><option>Not sure yet &mdash; start at the Foundation</option><option>Apply AI at Work</option><option>Build with AI (development)</option><option>Build AI from Scratch</option><option>Creative AI</option></select><div class="msg">Pick one.</div></div>
+          <div class="field"><label for="in-note">Anything you want us to know? <span class="mono" style="color:var(--ink-soft);font-size:11px">(optional)</span></label><input type="text" id="in-note" placeholder="Goals, questions, background&hellip;"></div>
+          <button class="btn lg" style="width:100%;justify-content:center" id="submitBtn"></button>
+          <div class="note" id="formNote"></div>
+        </div>
+        <div class="submitted" id="successView">
+          <div class="big" id="successIc"></div>
+          <h3>Your seat is reserved!</h3>
+          <p id="successMsg"></p>
+          <button class="btn ghost" style="margin-top:18px" onclick="resetForm()">Enroll someone else</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="kicker"><span class="ln"></span><span>Questions</span></div>
+    <h2 class="h2">Good <em>questions.</em></h2>
+    <div class="faq" id="faqSlot" style="margin-top:8px"></div>
+  </section>
+
+  <!-- CLOSING -->
+  <section style="border-bottom:none">
+    <div class="foot">
+      <div class="fbig">Stop using AI blindly.<br>Start <em>understanding</em> it.</div>
+      <div class="fp">The people who truly get AI will build the future the rest only watch. Be one of them.</div>
+      <a class="btn amber lg" data-scroll="enroll" id="footEnroll"></a>
+      <div class="footnote">THE AI MASTERCLASS &middot; built warm, taught with interest &middot; neo-brutalist by design &middot; 2026</div>
+    </div>
+  </section>
+</div>
+
+<script>
+const AC={amber:'#FFB200',sky:'#1E9BF0',violet:'#6D4AFF',emerald:'#12A150',rose:'#FF4F87',orange:'#FF6A2B',lime:'#9FD400'};
+const I={
+ net:'<circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><line x1="8.2" y1="6.6" x2="15.8" y2="6.6"/><line x1="7" y1="8" x2="11" y2="16"/><line x1="17" y1="8" x2="13" y2="16"/>',
+ code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/>',
+ chip:'<rect x="5" y="5" width="14" height="14" rx="1"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="5"/><line x1="15" y1="2" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="22"/><line x1="15" y1="19" x2="15" y2="22"/><line x1="2" y1="9" x2="5" y2="9"/><line x1="2" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/>',
+ palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="9" r="1.1"/><circle cx="12" cy="7" r="1.1"/><circle cx="16" cy="9" r="1.1"/><path d="M12 21a3 3 0 0 1 0-6h2a2 2 0 0 0 2-2"/>',
+ check:'<polyline points="20 6 9 17 4 12"/>',
+ x:'<line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/>',
+ arrow:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+ grad:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/>',
+ wrench:'<path d="M3 21l9-9"/><circle cx="6" cy="6" r="3"/><path d="M14 7a4 4 0 0 0 5 5l2-2-3-3 1-1a4 4 0 0 0-5 1z"/>',
+ layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+ plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+ spark:'<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/>',
+};
+function ico(n,s=22,sw=2.2,c='currentColor'){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[n]}</svg>`;}
+
+document.getElementById('eb').innerHTML='&#9670;&nbsp; Enrollment open &middot; next cohort filling';
+document.getElementById('navEnroll').innerHTML=ico('grad',16,2.2,'#fff')+'Enroll';
+document.getElementById('heroEnroll').innerHTML=ico('grad',18,2.2,'#171310')+'Claim your seat';
+document.getElementById('heroSee').innerHTML='See the difference'+ico('arrow',18,2.2,'#171310');
+document.getElementById('footEnroll').innerHTML=ico('grad',18,2.2,'#171310')+'Claim your seat';
+document.getElementById('microtrust').innerHTML=ico('spark',15,2.2,'#D97706')+'No code to start &middot; any age &middot; build a real portfolio';
+['f1','f2','f3','f4'].forEach(id=>document.getElementById(id).innerHTML=ico('check',16,2.6,'#171310'));
+
+/* contrast rows */
+const THEM=['Memorise prompts that break when the model updates','Treat AI as a magic black box you can&rsquo;t see into','Copy code you don&rsquo;t understand &mdash; and can&rsquo;t fix','Stuck the moment something goes wrong','Stay a user, forever dependent on tools'];
+const YOU=['Understand how AI works, so prompts are obvious','See exactly what&rsquo;s happening under the hood','Write &amp; debug your own code with real confidence','Adapt to anything &mdash; even tools that don&rsquo;t exist yet','Become a builder who owns the technology'];
+document.getElementById('themRows').innerHTML=THEM.map(t=>`<div class="crow"><div class="ic" style="background:var(--rose)">${ico('x',15,2.8,'#fff')}</div><span>${t}</span></div>`).join('');
+document.getElementById('youRows').innerHTML=YOU.map(t=>`<div class="crow"><div class="ic" style="background:var(--emerald)">${ico('check',15,2.8,'#fff')}</div><span>${t}</span></div>`).join('');
+
+/* depth trio */
+const TRIO=[
+ ['eye','violet','You see under the hood','We never wave our hands. You&rsquo;ll learn what tokens, embeddings and neural networks really do &mdash; until AI stops feeling like magic and starts feeling like something you understand.'],
+ ['wrench','orange','You build with your hands','Every concept turns into something you make. Reading about AI gives you trivia; building it gives you a grip that sticks for life.'],
+ ['layers','emerald','You go all the way down','For those who want it, you&rsquo;ll implement AI from scratch and train your own models &mdash; the deepest understanding there is, with no black boxes left.'],
+];
+document.getElementById('trio').innerHTML=TRIO.map(t=>`<div class="card tcard"><div class="ic" style="background:${AC[t[1]]}">${ico(t[0],24,2.1,'#fff')}</div><h3>${t[2]}</h3><p>${t[3]}</p></div>`).join('');
+
+/* paths */
+const PATHS=[
+ ['net','amber','Foundation','Everyone starts here','Understand AI &amp; learn to program &mdash; woven through real mini-projects.','5 mod &middot; 20 sess'],
+ ['target','sky','Apply AI at Work','The Adapter Track','Make AI transform your job &mdash; automate, integrate, build internal tools.','6 mod &middot; 16 sess'],
+ ['code','violet','Build with AI','The Developer Track','The full dev path &mdash; frontend, backend, databases, shipping AI apps.','7 mod &middot; 19 sess'],
+ ['chip','emerald','Build AI from Scratch','To-The-Metal Track','Understand AI to the metal &mdash; build it by hand &amp; train your own.','8 mod &middot; 22 sess'],
+ ['palette','rose','Creative AI','Creative Technologist','Make original work &mdash; generative art, design, games, AI + hardware.','7 mod &middot; 17 sess'],
+];
+document.getElementById('pathsSlot').innerHTML=PATHS.map(p=>`
+ <div class="card prow"><div class="pstripe" style="background:${AC[p[1]]}"></div>
+   <div class="pic" style="background:${AC[p[1]]}">${ico(p[0],22,2.1,'#fff')}</div>
+   <div class="pmain"><h3>${p[2]} ${p[2]==='Foundation'?'<span class="badge solid" style="background:'+AC[p[1]]+';color:#171310">Start here</span>':''}</h3>
+   <p><b style="color:var(--ink)">${p[3]}.</b> ${p[4]}</p></div>
+   <div class="pmeta">${p[5]}</div></div>`).join('');
+
+/* outcomes */
+const OC=[
+ ['Genuine understanding','How modern AI really works &mdash; real mechanism, not vague intuition.'],
+ ['Real programming skills','Actually write code and build software &mdash; the foundation of everything.'],
+ ['A portfolio','Working apps, creative pieces, or trained models you built yourself.'],
+ ['Sharp judgment','Know how to use AI well &mdash; and exactly when not to trust it.'],
+ ['Dev know-how','Git, APIs, databases, deployment &mdash; how real software is made.'],
+ ['A certificate','A verified Certificate of Completion for the path you finish.'],
+];
+document.getElementById('ocSlot').innerHTML=OC.map(o=>`<div class="card oc"><div class="ck">${ico('check',17,2.6,'#fff')}</div><div><b>${o[0]}</b><span>${o[1]}</span></div></div>`).join('');
+
+/* steps */
+const STEPS=[
+ ['1','amber','Claim your seat','Reserve your spot in under a minute with the form above.'],
+ ['2','violet','Start at the Foundation','Understand AI &amp; learn to program. No experience required.'],
+ ['3','emerald','Pick your path &amp; build','Choose a track, build real projects, earn your certificate.'],
+];
+document.getElementById('stepsSlot').innerHTML=STEPS.map(s=>`<div class="card step"><div class="n" style="background:${AC[s[1]]};color:#fff">${s[0]}</div><h3>${s[2]}</h3><p>${s[3]}</p></div>`).join('');
+
+/* faq */
+const FAQ=[
+ ['Do I need to know how to code already?','Not at all. The Foundation teaches programming from absolute zero, woven through small AI projects so it never feels dry. If you&rsquo;ve coded before you&rsquo;ll move faster &mdash; but this is genuinely built for total beginners.'],
+ ['What ages is this for?','Everyone. Curious teenagers, university students, working professionals, and career-switchers all start at the same Foundation, then choose the track that fits their goal.'],
+ ['How is this different from a YouTube tutorial?','Tutorials show you what to copy. We teach you how it actually works &mdash; so you can build, debug, and adapt on your own. You leave with understanding and a portfolio, not just a folder of code you can&rsquo;t explain.'],
+ ['How long does it take?','It&rsquo;s self-paced within each cohort. The Foundation is around 20 sessions; each track adds roughly 16&ndash;22 more. Most people complete the Foundation plus one or two tracks. Depth matters more than speed.'],
+ ['Will the content stay current?','Yes. The curriculum is updated continuously with today&rsquo;s models and methods &mdash; not last year&rsquo;s tools &mdash; so what you learn stays relevant.'],
+ ['Do I get a certificate?','Yes &mdash; a verified Certificate of Completion for each path you finish, ready to share with employers or add to your portfolio.'],
+];
+document.getElementById('faqSlot').innerHTML=FAQ.map(f=>`<div class="card qa" role="button" tabindex="0" aria-expanded="false"><div class="q">${f[0]}<span class="qchev">${ico('plus',20,2.4)}</span></div><div class="a">${f[1]}</div></div>`).join('');
+/* AUDIT FIX: FAQ toggles operable by mouse AND keyboard (Enter/Space), with aria-expanded reflecting state. */
+document.querySelectorAll('.qa').forEach(function(qa){
+  function toggle(){const open=qa.classList.toggle('open');qa.setAttribute('aria-expanded',open?'true':'false');}
+  qa.addEventListener('click',toggle);
+  qa.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();}});
+});
+
+/* form */
+document.getElementById('submitBtn').innerHTML=ico('grad',18,2.2,'#fff')+'Reserve my seat';
+document.getElementById('successIc').innerHTML=ico('check',32,2.8,'#fff');
+document.getElementById('formNote').innerHTML='// This form is a front-end demo. Connect it to your email, a Google Form, or a tool like Formspree to receive real enrollments.';
+function validEmail(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);}
+document.getElementById('submitBtn').onclick=function(){
+  const name=document.getElementById('in-name').value.trim();
+  const email=document.getElementById('in-email').value.trim();
+  const age=document.getElementById('in-age').value;
+  const track=document.getElementById('in-track').value;
+  toggleErr('fld-name',!name);toggleErr('fld-email',!validEmail(email));toggleErr('fld-age',!age);toggleErr('fld-track',!track);
+  if(!name||!validEmail(email)||!age||!track){return;}
+  document.getElementById('successMsg').textContent=`Thanks, ${name.split(' ')[0]}! We&rsquo;ve noted your interest in &ldquo;${track}&rdquo;. We&rsquo;ll email ${email} with the next steps for the upcoming cohort.`;
+  document.getElementById('formView').style.display='none';
+  document.getElementById('successView').style.display='block';
+  document.getElementById('successView').scrollIntoView({behavior:prefersReduced?'auto':'smooth',block:'center'});
+};
+function toggleErr(id,on){document.getElementById(id).classList.toggle('err',on);}
+function resetForm(){['in-name','in-email','in-note'].forEach(i=>document.getElementById(i).value='');document.getElementById('in-age').value='';document.getElementById('in-track').value='';document.getElementById('successView').style.display='none';document.getElementById('formView').style.display='block';}
+
+/* reliable in-page navigation via data-scroll (no href, so the preview never treats it as an external link).
+   AUDIT FIX: these anchors carry no href, so make them keyboard-focusable + operable (Enter/Space) and
+   honor prefers-reduced-motion for the scroll. */
+var prefersReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-scroll]').forEach(function(el){
+  el.style.cursor='pointer';
+  if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+  if(!el.getAttribute('role')) el.setAttribute('role','link');
+  function go(e){
+    if(e) e.preventDefault();
+    var t=document.getElementById(el.getAttribute('data-scroll'));
+    if(t){ t.scrollIntoView({behavior:prefersReduced?'auto':'smooth',block:'start'}); }
+  }
+  el.addEventListener('click',go);
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){go(e);}});
+});
+</script>
+</body>
+</html>
